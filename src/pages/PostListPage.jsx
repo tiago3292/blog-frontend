@@ -1,10 +1,17 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"; // Componente de navegação do React Router
+// É uma tag que renderiza novos componentes
+// sem recarregar a página, ao contrário do <a>.
 import { getPosts, createPost, deletePost, updatePost } from "../services/postService";
 import { getUsers } from "../services/userService";
 
 function PostListPage() {
   const [posts, setPosts] = useState([]);
+  // const [posts, setPosts]: Destructuring: Forma curta de pegar vários
+  // valores de uma lista ao mesmo tempo
+  // use: Hook (função especial do React que adiciona funcionalidades a um componente)
+  // useState retorna dois itens: O primeiro é o valor, o segundo é uma função que
+  // atualiza esse valor
   const [authors, setAuthors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -19,13 +26,35 @@ function PostListPage() {
   const [editingContent, setEditingContent] = useState("");
 
   useEffect(() => {
+    // useEffect: Hook que serve para executar código que tem efeitos colaterais
+    // (O colateral aqui significa qualquer coisa que acontece fora
+    // do componente em si, como uma requisição HTTP.)
+
+    // O primeiro argumento é um arrow function com o código a ser executado.
+
+    // O segundo argumento é a lista de dependências que diz ao React quando
+    // re-executar esse efeito. Como aqui ela está vazia, o efeito será aplicado
+    // apenas uma vez, quando aparecer na tela pela primeira vez.
+
     Promise.all([getPosts(), getUsers()])
+    // Promise: Objeto que representa uma operação assíncrona que ainda não terminou.
+    // "Você ainda não tem o resultado agora, mas tem uma promessa de que ele vai chegar"
+    // .all: Apenas entrega o resultado quando TODOS os itens forem finalizados.
+
       .then(([postsResponse, usersResponse]) => {
+        // .then: "quando a Promise resolver com sucesso, execute isso".
+
         setPosts(postsResponse.data);
+        // response é a resposta do axios, .data é o corpo dessa resposta
+
         setAuthors(usersResponse.data.filter((user) => user.is_author));
+        // .filter(): Filtra a array e refaz ela com todos os itens
+        // que passam numa condição (nesse caso, refaz a array com todos
+        // os itens que user.is_author são true)
         setLoading(false);
       })
       .catch(() => {
+        // .catch: "se algo der errado, execute isso"
         setError("Erro ao carregar os dados.");
         setLoading(false);
       });
@@ -98,7 +127,12 @@ function PostListPage() {
       </nav>
       <h1>Posts</h1>
       {posts.map((post) => (
+        // .map(): percorre cada item e retorna um novo array
         <div key={post.id}>
+          {/* key={}: O React precisa de uma key única em cada item
+          de uma lista para saber qual elemento atualizar quando
+          os dados mudarem.
+          Sempre use um id único aqui, nunca o índice do array */}
           {editingPostId === post.id ? (
             <div>
               <input

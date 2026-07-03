@@ -1,13 +1,19 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+// useParams: Hook que lê parâmetros dinâmicos da URL atual (ex: path="/posts/:postId")
 import { getPostById } from "../services/postService";
-import { getCommentsByPost, createComment, deleteComment, updateComment } from "../services/commentService";
+import { getCommentsByPost,
+  createComment,
+  deleteComment,
+  updateComment } from "../services/commentService";
 import { getUsers } from "../services/userService";
 
 function PostDetailPage() {
   const { id } = useParams();
 
   const [post, setPost] = useState(null);
+  // O estado inicial é null ao invés de [] porque é esperado um objeto único
+
   const [comments, setComments] = useState([]);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,7 +38,7 @@ function PostDetailPage() {
         setError("Erro ao carregar o post.");
         setLoading(false);
       });
-  }, [id]);
+  }, [id]); // "reexecute esse efeito sempre que o id mudar"
 
   const handleSubmit = (e) => {
     e.preventDefault();

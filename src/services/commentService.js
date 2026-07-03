@@ -10,7 +10,7 @@ export const getCommentsByPost = (postId) => {
 
 export const createComment = (commentData, userId) => {
     return api.post("/comments", commentData, {
-        params: { user_id: userId },
+        params: { user_id: userId }, // Trailing comma
     });
 };
 
